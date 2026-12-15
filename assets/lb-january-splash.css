@@ -24,3 +24,23 @@
 .lb-wrap{padding-block:clamp(1.25rem,2.8vw,2.8rem)}
 .lb-art{max-height:33rem}
 @media(max-width:740px){.lb-brand--lockup{width:7.25rem}.lb-wrap{padding-top:.85rem}.lb-art{height:clamp(10rem,29svh,14rem)}}
+
+/* Keep the composition intact; use the approved artwork for both marks. */
+.lb-header{position:relative;z-index:2;mix-blend-mode:screen}
+.lb-brand--lockup{width:clamp(8rem,14vw,11rem);mix-blend-mode:normal}
+.lb-copy{padding-block:clamp(1.5rem,3vw,3rem)}
+.lb-art{display:grid;place-items:center;aspect-ratio:auto;max-height:none;overflow:visible}
+.lb-art>img{object-fit:contain;width:auto;max-width:100%;height:auto;max-height:37rem;mask-image:none}
+.lb-can{position:relative;width:min(100%,26rem);aspect-ratio:2/3;isolation:isolate;
+  mask-image:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 91%,transparent);
+  mask-composite:intersect}
+.lb-can .lb-can-image{width:100%;height:100%;object-fit:contain;mask-image:none}
+.lb-can-brand{position:absolute;left:51.4%;top:42%;width:17%;height:auto;transform:translateX(-50%) rotate(12deg) skewY(1deg);mix-blend-mode:screen;opacity:.82;pointer-events:none}
+.lb-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .8rem;margin-bottom:.9rem}
+.lb-field-wide{grid-column:1/-1}
+.lb-label span,.lb-field-help{color:#b6c3ca;font-weight:400}
+.lb-field-help{font-size:.83rem;margin:0 0 .35rem}
+.lb-fields input,.lb-fields textarea{display:block;width:100%;font:inherit;background:#0e151a;color:inherit;border:1px solid #728591;border-radius:.3rem;margin:0;padding:.6rem .8rem;min-height:2.75rem}
+.lb-fields textarea{resize:vertical}
+@media(max-width:740px){.lb-art{height:auto;width:100%;margin:0 auto .55rem}.lb-can{width:min(52vw,12.5rem)}.lb-art>img{max-height:17rem}.lb-copy{padding:0}}
+@media(max-width:390px){.lb-fields{grid-template-columns:1fr}}

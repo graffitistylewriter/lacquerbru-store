@@ -1,13 +1,8 @@
 {{ 'lb-january-splash.css' | asset_url | stylesheet_tag }}
 <main class="lb-splash" aria-labelledby="lb-splash-headline">
   <div class="lb-wrap">
-    <header>
-      {% assign lb_logo = section.settings.logo | default: settings.logo %}
-      {% if lb_logo != blank %}
-        {{ lb_logo | image_url: width: 420 | image_tag: class: 'lb-brand', alt: shop.name }}
-      {% else %}
-        <img class="lb-brand lb-brand--lockup" src="{{ 'lb-approved-lockup.webp' | asset_url }}" alt="Lacquer Brü: Be Real Unique" width="470" height="340">
-      {% endif %}
+    <header class="lb-header">
+      <img class="lb-brand lb-brand--lockup" src="{{ 'lb-approved-lockup.webp' | asset_url }}" alt="Lacquer Brü: Be Real Unique" width="470" height="340">
     </header>
     <div class="lb-hero">
       <div class="lb-copy">
@@ -16,16 +11,33 @@
         <p class="lb-intro">Get a look at our murals before the new site launches.</p>
         {% form 'contact', id: 'lb-portfolio-request', class: 'lb-form' %}
           {% if form.posted_successfully? %}
-            <p class="lb-success" role="status">Request received. The studio will email you the murals portfolio.</p>
+            <p class="lb-success" role="status">Request received. Our studio reviews each request before sharing the portfolio.</p>
           {% else %}
             {% if form.errors %}
               <div class="lb-error" role="alert">{{ form.errors | default_errors }}</div>
             {% endif %}
-            <input type="hidden" name="contact[body]" value="Murals portfolio request from the Lacquer Brü launch page.">
-            <label class="lb-label" for="lb-portfolio-email">Email address</label>
-            <input id="lb-portfolio-email" type="email" name="contact[email]" autocomplete="email" required aria-describedby="lb-request-note"{% if form.email %} value="{{ form.email | escape }}"{% endif %}>
-            <button type="submit">Request the murals portfolio</button>
-            <p class="lb-note" id="lb-request-note">We’ll use your email to send the portfolio. No mailing list signup.</p>
+            <input type="hidden" name="contact[Request source]" value="Murals portfolio launch page">
+            <div class="lb-fields">
+              <div>
+                <label class="lb-label" for="lb-portfolio-name">Full name</label>
+                <input id="lb-portfolio-name" type="text" name="contact[name]" autocomplete="name" maxlength="120" required value="{{ form.name | escape }}">
+              </div>
+              <div>
+                <label class="lb-label" for="lb-portfolio-email">Email address</label>
+                <input id="lb-portfolio-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+              </div>
+              <div class="lb-field-wide">
+                <label class="lb-label" for="lb-portfolio-company">Company / organisation <span>(optional)</span></label>
+                <input id="lb-portfolio-company" type="text" name="contact[Company / organisation]" autocomplete="organization" maxlength="160">
+              </div>
+              <div class="lb-field-wide">
+                <label class="lb-label" for="lb-portfolio-context">What are you working on, or what brought you here?</label>
+                <p class="lb-field-help" id="lb-context-help">A sentence or two is enough.</p>
+                <textarea id="lb-portfolio-context" name="contact[body]" rows="2" maxlength="1000" required aria-describedby="lb-context-help">{{ form.body | escape }}</textarea>
+              </div>
+            </div>
+            <button type="submit" aria-describedby="lb-request-note">Request the murals portfolio</button>
+            <p class="lb-note" id="lb-request-note">We’ll use your email to respond to your request. No mailing list signup.</p>
           {% endif %}
         {% endform %}
       </div>
@@ -33,7 +45,12 @@
         {% if section.settings.hero_image != blank %}
           {{ section.settings.hero_image | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 740px) 90vw, 45vw', alt: '', fetchpriority: 'high' }}
         {% else %}
-          <img src="{{ 'lb-january-can.webp' | asset_url }}" alt="" width="640" height="960" fetchpriority="high">
+          <div class="lb-can">
+            <img class="lb-can-image" src="{{ 'lb-january-can.webp' | asset_url }}" alt="" width="640" height="960" fetchpriority="high">
+            <svg class="lb-can-brand" viewBox="153 5 163 231" aria-hidden="true" focusable="false">
+              <image href="{{ 'lb-approved-lockup.webp' | asset_url }}" width="470" height="340"></image>
+            </svg>
+          </div>
         {% endif %}
       </figure>
     </div>
