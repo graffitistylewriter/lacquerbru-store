@@ -1,0 +1,60 @@
+{{ 'lb-january-splash.css' | asset_url | stylesheet_tag }}
+<main class="lb-splash" aria-labelledby="lb-splash-headline">
+  <div class="lb-wrap">
+    <header>
+      {% assign lb_logo = section.settings.logo | default: settings.logo %}
+      {% if lb_logo != blank %}
+        {{ lb_logo | image_url: width: 420 | image_tag: class: 'lb-brand', alt: shop.name }}
+      {% else %}
+        <img class="lb-brand lb-brand--lockup" src="{{ 'lb-approved-lockup.webp' | asset_url }}" alt="Lacquer Brü: Be Real Unique" width="470" height="340">
+      {% endif %}
+    </header>
+    <div class="lb-hero">
+      <div class="lb-copy">
+        <p class="lb-date">{{ section.settings.launch_label | escape }}</p>
+        <h1 id="lb-splash-headline">IF NOT UNIQUE,<br>WHY BOTHER?</h1>
+        <p class="lb-intro">Get a look at our murals before the new site launches.</p>
+        {% form 'contact', id: 'lb-portfolio-request', class: 'lb-form' %}
+          {% if form.posted_successfully? %}
+            <p class="lb-success" role="status">Request received. The studio will email you the murals portfolio.</p>
+          {% else %}
+            {% if form.errors %}
+              <div class="lb-error" role="alert">{{ form.errors | default_errors }}</div>
+            {% endif %}
+            <input type="hidden" name="contact[body]" value="Murals portfolio request from the Lacquer Brü launch page.">
+            <label class="lb-label" for="lb-portfolio-email">Email address</label>
+            <input id="lb-portfolio-email" type="email" name="contact[email]" autocomplete="email" required aria-describedby="lb-request-note"{% if form.email %} value="{{ form.email | escape }}"{% endif %}>
+            <button type="submit">Request the murals portfolio</button>
+            <p class="lb-note" id="lb-request-note">We’ll use your email to send the portfolio. No mailing list signup.</p>
+          {% endif %}
+        {% endform %}
+      </div>
+      <figure class="lb-art">
+        {% if section.settings.hero_image != blank %}
+          {{ section.settings.hero_image | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 740px) 90vw, 45vw', alt: '', fetchpriority: 'high' }}
+        {% else %}
+          <img src="{{ 'lb-january-can.webp' | asset_url }}" alt="" width="640" height="960" fetchpriority="high">
+        {% endif %}
+      </figure>
+    </div>
+    {% if section.settings.proof_image != blank %}
+      <figure class="lb-proof">
+        {{ section.settings.proof_image | image_url: width: 1400 | image_tag: widths: '520,900,1400', sizes: '90vw', loading: 'lazy', alt: section.settings.proof_alt }}
+        {% if section.settings.proof_caption != blank %}<figcaption class="lb-note">{{ section.settings.proof_caption | escape }}</figcaption>{% endif %}
+      </figure>
+    {% endif %}
+  </div>
+</main>
+{% schema %}
+{
+  "name": "January splash",
+  "settings": [
+    {"type":"text","id":"launch_label","label":"Launch label","default":"Launching January 2027"},
+    {"type":"image_picker","id":"logo","label":"Approved logo"},
+    {"type":"image_picker","id":"hero_image","label":"Spray can hero image"},
+    {"type":"image_picker","id":"proof_image","label":"Optional portfolio photo"},
+    {"type":"text","id":"proof_alt","label":"Portfolio photo alt text"},
+    {"type":"text","id":"proof_caption","label":"Portfolio photo caption"}
+  ]
+}
+{% endschema %}
