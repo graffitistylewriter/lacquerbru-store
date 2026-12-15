@@ -57,7 +57,7 @@
           </div>
         </div>
       </lb-client-band>
-      <p class="lb-partners-hint"><span class="lb-partners-mouse">Drag to browse</span><span class="lb-partners-touch">Swipe to browse</span></p>
+      <p class="lb-partners-hint"><span class="lb-partners-mouse">Drag to browse</span><span class="lb-partners-touch">Swipe to browse</span><button class="lb-partners-toggle" type="button" data-band-toggle hidden>Pause</button></p>
     </div>
   </section>
   <script src="{{ 'lb-client-band.js' | asset_url }}" defer></script>
@@ -76,7 +76,8 @@
 .lb-partners-mark{box-sizing:border-box;display:grid;place-items:center;position:relative;flex:1 0 clamp(9.5rem,16vw,13rem);width:clamp(9.5rem,16vw,13rem);min-height:clamp(5.5rem,10vw,8rem);padding:1rem 1.15rem;text-align:center;font-size:clamp(.93rem,1.5vw,1.1rem);font-weight:680;line-height:1.22;color:#f7fafb}
 .lb-partners-mark::after{position:absolute;right:0;top:31%;bottom:31%;width:1px;background:#29434b;content:""}
 .lb-partners-mark img{display:block;width:auto;height:auto;max-width:min(100%,8.75rem);max-height:3rem;object-fit:contain;user-select:none}
-.lb-partners-hint{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:#aab9c2;margin:.65rem 0 0}
+.lb-partners-hint{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:#aab9c2;margin:.65rem 0 0}
+.lb-partners-toggle{font:inherit;color:#7dd8e8;cursor:pointer;background:transparent;border:0;text-decoration:underline;text-underline-offset:.2em;padding:0 .25rem;min-width:2.75rem;min-height:2.75rem}.lb-partners-toggle:focus-visible{outline:2px solid #7dd8e8;outline-offset:2px}
 .lb-partners-touch{display:none}
 @media(hover:hover) and (pointer:fine){.lb-partners-window{cursor:grab}.lb-partners-window.is-dragging{cursor:grabbing;user-select:none}}
 @media(hover:none),(pointer:coarse){.lb-partners-mouse{display:none}.lb-partners-touch{display:inline}}
