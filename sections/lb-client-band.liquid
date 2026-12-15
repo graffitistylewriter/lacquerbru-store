@@ -1,0 +1,105 @@
+{% liquid
+  assign visible_count = 0
+  for block in section.blocks
+    if block.settings.name != blank
+      if block.settings.logo != blank or section.settings.show_launch_logos
+        assign visible_count = visible_count | plus: 1
+      endif
+    endif
+  endfor
+%}
+{% if visible_count > 0 %}
+  <section class="lb-partners" aria-labelledby="lb-partners-title-{{ section.id }}">
+    <div class="lb-partners-wrap">
+      <h2 id="lb-partners-title-{{ section.id }}">Clients and Collaborators</h2>
+      <lb-client-band>
+        <div class="lb-partners-window" data-band-window tabindex="0" role="group" aria-labelledby="lb-partners-title-{{ section.id }}">
+          <div class="lb-partners-track">
+            <ul class="lb-partners-list" role="list" data-band-list>
+              {% for block in section.blocks %}
+                {% if block.settings.name != blank %}
+                  {% if block.settings.logo != blank or section.settings.show_launch_logos %}
+                    <li class="lb-partners-mark" {{ block.shopify_attributes }}>
+                      {% if block.settings.logo != blank %}
+                        {{ block.settings.logo | image_url: width: 360 | image_tag: widths: '160,240,360', sizes: '140px', alt: block.settings.name, loading: 'lazy', draggable: 'false' }}
+                      {% else %}
+                        {% liquid
+                          assign sample = ''
+                          case block.settings.name
+                            when 'Mercedes-Benz'
+                              assign sample = 'mb'
+                            when 'Nando’s'
+                              assign sample = 'nandos'
+                            when 'Woodstock Brewery'
+                              assign sample = 'wood'
+                            when 'ibis Styles'
+                              assign sample = 'ibis'
+                            when 'Capitec'
+                              assign sample = 'capitec'
+                            when 'SPAR'
+                              assign sample = 'spar'
+                            when 'Converse'
+                              assign sample = 'converse'
+                            when 'Jeep'
+                              assign sample = 'jeep'
+                          endcase
+                        %}
+                        {% if sample != blank %}
+                          {% assign sample_asset = 'lb-band-study-' | append: sample | append: '.svg' %}
+                          <img class="lb-preview-logo lb-preview-logo--{{ sample }}" src="{{ sample_asset | asset_url }}" width="140" height="54" alt="{{ block.settings.name | escape }}" loading="eager" draggable="false">
+                        {% endif %}
+                      {% endif %}
+                    </li>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </lb-client-band>
+      <p class="lb-partners-hint"><span class="lb-partners-mouse">Drag to browse</span><span class="lb-partners-touch">Swipe to browse</span></p>
+    </div>
+  </section>
+  <script src="{{ 'lb-client-band.js' | asset_url }}" defer></script>
+{% endif %}
+<style>
+.lb-partners{background:#090d10;color:#f7fafb;font-family:system-ui,sans-serif;padding:0 0 clamp(1.5rem,4vw,3.5rem)}
+.lb-partners-wrap{box-sizing:border-box;width:min(100%,90rem);margin:auto;padding-inline:clamp(1.25rem,6vw,6rem)}
+.lb-partners h2{font:750 clamp(1.25rem,2.6vw,2rem)/1.2 system-ui,sans-serif;letter-spacing:-.025em;color:inherit;margin:0 0 .9rem}
+.lb-partners lb-client-band{display:block;padding-top:1px;background:linear-gradient(90deg,#7dd8e8,#29434b);border-radius:.38rem}
+.lb-partners-window{background:#0d151a;border:1px solid #29434b;border-top:0;border-radius:0 0 .38rem .38rem;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto}
+.lb-partners-window::-webkit-scrollbar{display:none}
+.lb-partners-window:focus-visible{outline:2px solid #7dd8e8;outline-offset:4px}
+.lb-partners-track{display:flex;width:max-content;min-width:100%}
+.lb-partners-list{display:flex;flex:none;width:max-content;min-width:100%;list-style:none;margin:0;padding:0}
+.lb-partners-track.has-clone .lb-partners-list{min-width:0}
+.lb-partners-mark{box-sizing:border-box;display:grid;place-items:center;position:relative;flex:1 0 clamp(9.5rem,16vw,13rem);width:clamp(9.5rem,16vw,13rem);min-height:clamp(5.5rem,10vw,8rem);padding:1rem 1.15rem;text-align:center;font-size:clamp(.93rem,1.5vw,1.1rem);font-weight:680;line-height:1.22;color:#f7fafb}
+.lb-partners-mark::after{position:absolute;right:0;top:31%;bottom:31%;width:1px;background:#29434b;content:""}
+.lb-partners-mark img{display:block;width:auto;height:auto;max-width:min(100%,8.75rem);max-height:3rem;object-fit:contain;user-select:none}
+.lb-partners-hint{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.8rem;color:#aab9c2;margin:.65rem 0 0}
+.lb-partners-touch{display:none}
+@media(hover:hover) and (pointer:fine){.lb-partners-window{cursor:grab}.lb-partners-window.is-dragging{cursor:grabbing;user-select:none}}
+@media(hover:none),(pointer:coarse){.lb-partners-mouse{display:none}.lb-partners-touch{display:inline}}
+.lb-partners-mark .lb-preview-logo{width:100%;height:3.25rem;max-width:8rem;max-height:3.25rem;filter:brightness(0) invert(1);opacity:.95}
+.lb-partners-mark .lb-preview-logo--ibis{filter:grayscale(1) brightness(.73) contrast(4)}
+.lb-partners-mark .lb-preview-logo--spar{filter:grayscale(1) invert(1) contrast(1.7)}
+.lb-partners-mark .lb-preview-logo--wood{max-height:4rem}
+.lb-partners-mark .lb-preview-logo--mb{height:2.9rem}
+</style>
+{% schema %}
+{
+  "name": "Clients and Collaborators",
+  "enabled_on": {"templates":["password"]},
+  "settings": [
+    {"type":"checkbox","id":"show_launch_logos","label":"Show launch logo set","default":false}
+  ],
+  "blocks": [
+    {"type":"mark","name":"Client or collaborator","settings":[
+      {"type":"text","id":"name","label":"Display name"},
+      {"type":"image_picker","id":"logo","label":"Approved monochrome logo"}
+    ]}
+  ],
+  "max_blocks":24,
+  "presets":[{"name":"Clients and Collaborators"}]
+}
+{% endschema %}
