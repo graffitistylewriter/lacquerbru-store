@@ -1,0 +1,7 @@
+{% if settings.favicon != blank %}
+  <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32, crop: 'center' }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180, crop: 'center' }}">
+{% else %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'lb-umlaut-32.png' | asset_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ 'lb-umlaut-touch.png' | asset_url }}">
+{% endif %}

@@ -8,9 +8,7 @@
 
   <link rel="canonical" href="{{ canonical_url }}">
 
-  {% if settings.favicon != blank %}
-    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url }}">
-  {% endif %}
+  {% render 'lb-favicon' %}
 
   <title>
     {% if page_title %}{{ page_title }}{% endif %}
